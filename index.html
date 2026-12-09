@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grading System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Grading System</h2>
+  <label for="scoreInput">Enter score (0–100):</label>
+  <input type="number" id="scoreInput" min="0" max="100" step="any" placeholder="e.g. 72.5" />
+  <button id="checkBtn" type="button">Get Grade</button>
+  <button id="clearBtn" type="button">Clear</button>
+  <div id="result"></div>
+
+  <script>
+    const scoreInput = document.getElementById("scoreInput");
+    const resultDiv = document.getElementById("result");
+
+    function getGrade(score) {
+      if (score >= 70) return "A";
+      if (score >= 60) return "B";
+      if (score >= 50) return "C";
+      if (score >= 45) return "E";
+      return "F";
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const raw = scoreInput.value.trim();
+      if (raw === "") {
+        resultDiv.textContent = "Error: Please enter a valid numerical score.";
+        return;
+      }
+      const score = Number(raw);
+      if (Number.isNaN(score) || score < 0 || score > 100) {
+        resultDiv.textContent = "Error: Score must be between 0 and 100.";
+        return;
+      }
+      resultDiv.textContent = `Grade: ${getGrade(score)}`;
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      scoreInput.value = "";
+      resultDiv.textContent = "";
+      scoreInput.focus();
+    });
+  </script>
+</body>
+</html>
